@@ -76,15 +76,20 @@ test.describe("US-9: Claim Submission @sprint2 @claimant @claims @submission", (
     await claimantNewClaimPage.policySelect.selectOption({ index: 1 });
     await claimantNewClaimPage.fillTreatmentType("Physiotherapy");
 
-    // Submit button should be disabled without medical report upload
-    await expect(claimantNewClaimPage.submitButton).toBeDisabled();
+    // The form validates on submit: an error is shown and nothing is submitted.
+    await claimantNewClaimPage.submitButton.click();
+    await expect(claimantNewClaimPage.page.getByText("Please upload the medical report PDF.")).toBeVisible();
+    await expect(claimantNewClaimPage.page.getByRole("heading", { name: "Claim Submitted!" })).toHaveCount(0);
   });
 
   /* ── TC-S2-004 ─ Missing patient name ────────────────────── */
   test("TC-S2-004: submission fails with missing patient name @validation", async ({
     claimantNewClaimPage,
   }) => {
-    await expect(claimantNewClaimPage.submitButton).toBeDisabled();
+    // The form validates on submit: an error is shown and nothing is submitted.
+    await claimantNewClaimPage.submitButton.click();
+    await expect(claimantNewClaimPage.page.getByText("First name is required.")).toBeVisible();
+    await expect(claimantNewClaimPage.page.getByRole("heading", { name: "Claim Submitted!" })).toHaveCount(0);
   });
 
   /* ── TC-S2-005 ─ Missing policy selection ────────────────── */
@@ -97,7 +102,10 @@ test.describe("US-9: Claim Submission @sprint2 @claimant @claims @submission", (
       dob: "1990-01-01",
     });
     // Leave policy at default "Select a policy plan"
-    await expect(claimantNewClaimPage.submitButton).toBeDisabled();
+    // The form validates on submit: an error is shown and nothing is submitted.
+    await claimantNewClaimPage.submitButton.click();
+    await expect(claimantNewClaimPage.page.getByText("Please select a policy plan.")).toBeVisible();
+    await expect(claimantNewClaimPage.page.getByRole("heading", { name: "Claim Submitted!" })).toHaveCount(0);
   });
 
   /* ── TC-S2-006 ─ Invalid file type ───────────────────────── */
