@@ -146,7 +146,6 @@ async def get_analysis_results(
         confidence_score=data.get("confidence_score"),
         applicable_clauses=clauses,
         reasoning=data.get("reasoning"),
-        rejection_reasons=data.get("rejection_reasons"),
         flags=data.get("flags"),
         confidence_level=data.get("confidence_level"),
         confidence_factors=data.get("confidence_factors"),

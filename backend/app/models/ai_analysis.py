@@ -67,7 +67,6 @@ class AnalysisResultResponse(BaseModel):
     confidence_score: Optional[float] = None
     applicable_clauses: Optional[List[ApplicableClause]] = None
     reasoning: Optional[str] = None
-    rejection_reasons: Optional[List[str]] = None
     flags: Optional[List[str]] = None
     confidence_level: Optional[str] = None  # high | medium | low
     confidence_factors: Optional[List[str]] = None
