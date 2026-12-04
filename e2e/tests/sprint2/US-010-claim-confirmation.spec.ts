@@ -91,7 +91,7 @@ test.describe("US-10: Claim Submission Confirmation @sprint2 @claimant @claims @
     for (let i = 0; i < 2; i++) {
       await claimantNewClaimPage.goto();
       await claimantNewClaimPage.fillFullClaimForm({
-        firstName: `Unique${i}`,
+        firstName: `Unique${"AB"[i]}`,
         lastName: "Patient",
         dob: "1990-01-01",
         policyName: "Gold Health Plan",

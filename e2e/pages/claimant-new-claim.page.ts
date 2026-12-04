@@ -12,7 +12,11 @@ export class ClaimantNewClaimPage {
   // Patient info
   readonly firstNameInput: Locator;
   readonly lastNameInput: Locator;
+  /** Year box of the date-of-birth field (YYYY / MM / DD boxes). */
   readonly dobInput: Locator;
+  readonly dobMonthInput: Locator;
+  readonly dobDayInput: Locator;
+  readonly nationalIdInput: Locator;
 
   // Claim details
   readonly policySelect: Locator;
@@ -39,7 +43,10 @@ export class ClaimantNewClaimPage {
 
     this.firstNameInput = page.getByPlaceholder("e.g. Khalid");
     this.lastNameInput = page.getByPlaceholder("e.g. Al-Mansouri");
-    this.dobInput = page.locator('input[type="date"]');
+    this.dobInput = page.getByPlaceholder("YYYY", { exact: true });
+    this.dobMonthInput = page.getByPlaceholder("MM", { exact: true });
+    this.dobDayInput = page.getByPlaceholder("DD", { exact: true });
+    this.nationalIdInput = page.getByPlaceholder("e.g. 2391838761");
 
     this.policySelect = page.locator("select");
     this.treatmentTypeInput = page.getByPlaceholder(/physiotherapy|surgery|diagnostic/i);
@@ -63,11 +70,17 @@ export class ClaimantNewClaimPage {
   async fillPatientInfo(data: {
     firstName: string;
     lastName: string;
+    /** YYYY-MM-DD */
     dob: string;
+    nationalId?: string;
   }) {
     await this.firstNameInput.fill(data.firstName);
     await this.lastNameInput.fill(data.lastName);
-    await this.dobInput.fill(data.dob);
+    const [year, month, day] = data.dob.split("-");
+    await this.dobInput.fill(year);
+    await this.dobMonthInput.fill(month);
+    await this.dobDayInput.fill(day);
+    await this.nationalIdInput.fill(data.nationalId ?? "1234567890");
   }
 
   async selectPolicy(policyName: string) {
@@ -140,6 +153,7 @@ export class ClaimantNewClaimPage {
     firstName: string;
     lastName: string;
     dob: string;
+    nationalId?: string;
     policyName: string;
     treatmentType: string;
     medicalReportPath: string;
@@ -148,6 +162,7 @@ export class ClaimantNewClaimPage {
       firstName: data.firstName,
       lastName: data.lastName,
       dob: data.dob,
+      nationalId: data.nationalId,
     });
     await this.selectPolicy(data.policyName);
     await this.fillTreatmentType(data.treatmentType);
