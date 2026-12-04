@@ -133,6 +133,7 @@ async def get_analysis_results(
                 clause_id=c.get("clause_id", ""),
                 clause_text=c.get("clause_text", ""),
                 relevance=c.get("relevance", ""),
+                verified=c.get("verified"),
             )
             for c in data["applicable_clauses"]
         ]
@@ -147,6 +148,10 @@ async def get_analysis_results(
         reasoning=data.get("reasoning"),
         rejection_reasons=data.get("rejection_reasons"),
         flags=data.get("flags"),
+        confidence_level=data.get("confidence_level"),
+        confidence_factors=data.get("confidence_factors"),
+        verification_checks=data.get("verification_checks"),
+        rejection_reasons=data.get("rejection_reasons"),
         draft_response=data.get("draft_response"),
         ai_model_used=data.get("ai_model_used"),
         processing_time_seconds=data.get("processing_time_seconds"),
